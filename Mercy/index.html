@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tsegi Florist |Flower Delivery Ethiopia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fef9f0;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6b8c5c, #8baa7a);
+            color: white;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 5px;
+        }
+
+        .top-header h1 {
+            font-size: 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: #4a6741;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: #ff6b9d;
+            border-radius: 25px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1490750967868-88aa4476f4ba?w=1200&h=400&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: #e8557e;
+            transform: scale(1.05);
+        }
+
+        /* Search Section */
+        .search-section {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .search-section input {
+            width: 60%;
+            padding: 12px 20px;
+            border: 2px solid #6b8c5c;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+        }
+
+        .about-section h2 {
+            color: #4a6741;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Featured Products Grid */
+        .featured-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            background: #f5f0e8;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin: 15px 0 10px;
+            color: #4a6741;
+        }
+
+        .product-card p {
+            color: #ff6b9d;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .product-card button {
+            background: #6b8c5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .product-card button:hover {
+            background: #ff6b9d;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: white;
+            margin: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-section h2 {
+            color: #4a6741;
+            margin-bottom: 20px;
+        }
+
+        #cart-items {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        #cart-items li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Services */
+        .services {
+            background: #e8f0e4;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .service-box {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .service {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 250px;
+        }
+
+        .service h3 {
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        /* Occasions */
+        .occasion-home {
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .occasion-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .occasion-card {
+            background: #6b8c5c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* Delivery Section */
+        .delivery-section {
+            background: #f0e6d6;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 40px;
+            background: #4a6741;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3e2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .featured-products {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                padding: 20px;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="top-header">
+            <!-- Flower logo emoji as placeholder - replace with your logo image -->
+            <div class="logo" style="display: flex; align-items: center; justify-content: center; background: white; border-radius: 50%;">
+                <span style="font-size: 2rem;">🌸</span>
+            </div>
+            <h1>Tsegi Florist</h1>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#products">Shop Flowers</a></li>
+                <li><a href="#occasions">Occasions</a></li>
+                <li><a href="#delivery">Delivery</a></li>
+                <li><a href="#tracking">Order Tracking</a></li>
+                <li><a href="#account">Account</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>Flowers For Every Occasion</h2>
+        <p>Birthday | Wedding | Graduation | Valentine's Day | Mother's Day | Women's Day</p>
+        <button onclick="showmessage()">Order Now</button>
+    </section>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+        <input type="text" id="searchInput" placeholder="Search for flowers..." onkeyup="searchFlowers()">
+    </section>
+<!-- ABOUT US -->
+<section class="about-section">
+    <h2>About Tsegi Florist</h2>
+    <p>Tsegi Florist provides fresh and beautiful flower arrangements in different sizes and colors for weddings, birthdays, graduations, engagements, corporate events and special celebrations across Addis Ababa and selected cities in Ethiopia.</p>
+</section>
+
+    <!-- FEATURED PRODUCTS with DIFFERENT FLOWER IMAGES -->
+    <section class="featured-products" id="products">
+       <!-- PRODUCT 1 -->
+        <div class="product-card">
+
+            <img src="images/rose.jpg"
+                 alt="Rose Bouquet">
+
+            <h3>Red Rose Bouquet</h3>
+
+            <p>Birr 2500</p>
+
+            <button onclick="addtocart('Red Rose Bouquet',2500)">
+                Add To Cart
+            </button>
+
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+
+            <img src="images/tulip.jpg"
+                 alt="Tulip Basket">
+
+            <h3>Tulip Flower Basket</h3>
+
+            <p>Birr 3200</p>
+
+            <button onclick="addtocart('Tulip Flower Basket',3200)">
+                Add To Cart
+            </button>
+
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+
+            <img src="images/lily.jpg"
+                 alt="White Lily">
+
+            <h3>White Lily Collection</h3>
+
+            <p>Birr 4000</p>
+
+            <button onclick="addtocart('White Lily Collection',4000)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 4 -->
+        <div class="product-card">
+
+            <img src="images/ribbon-purple.jpg" alt="Ribbon Flowors">
+
+            <h3>Ribbon Flowers</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Ribbon Flowers',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 5 -->
+        <div class="product-card">
+
+            <img src="images/ribbon-red.jpg" alt="Ribbon Flowors">
+
+            <h3>Ribbon Flowers</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Ribbon Flowers',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 6 -->
+        <div class="product-card">
+
+            <img src="images/ribbon-pink.jpg" alt="Ribbon Flowors">
+
+            <h3>Ribbon Flowers</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Ribbon Flowers',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 7 -->
+        <div class="product-card">
+
+            <img src="images/ribbon-blue.jpg" alt="Ribbon Flowors">
+
+            <h3>Ribbon Flowers</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Ribbon Flowers',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 8 -->
+        <div class="product-card">
+
+            <img src="images/ribbon-red.jpg" alt="Ribbon Flowors">
+
+            <h3>Ribbon Flowers</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Ribbon Flowers',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 9 -->
+        <div class="product-card">
+
+            <img src="images/flower.jpg" alt="Flower">
+
+            <h3>Flower</h3>
+
+            <p>Birr 1500</p>
+
+            <button onclick="addtocart('Flower',1500)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 10 -->
+        <div class="product-card">
+
+            <img src="images/birthdayflower.jpg" alt="Birthday natural flower">
+
+            <h3>Natural birthday Flower</h3>
+
+            <p>Birr 1500</p>
+
+            <button onclick="addtocart('Natural birthday flower',1500)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 11 -->
+        <div class="product-card">
+
+            <img src="images/weddingflower.jpg" alt="Natural wedding flower">
+
+            <h3>Natural wedding Flower</h3>
+
+            <p>Birr 10000</p>
+
+            <button onclick="addtocart('Natural wedding flower',10000)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 12 -->
+        <div class="product-card">
+
+            <img src="images/graduationflower.jpg" alt="Natural graduation flower">
+
+            <h3>Natural graduation flower</h3>
+
+            <p>Birr 4000</p>
+
+            <button onclick="addtocart('Natural graduation flower',4000)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 13 -->
+        <div class="product-card">
+
+            <img src="images/valentinesdayflower.jpg" alt="Natural valentines day flower">
+
+            <h3>Natural valentines day flower</h3>
+
+            <p>Birr 5000</p>
+
+            <button onclick="addtocart('Natural valentines day flower',5000)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 14 -->
+        <div class="product-card">
+
+            <img src="images/mothersdayflower.jpg" alt="Natural mothers day flower">
+
+            <h3>Natural mothers day flower</h3>
+
+            <p>Birr 3000</p>
+
+            <button onclick="addtocart('Natural mothers day flower',3000)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 15 -->
+        <div class="product-card">
+
+            <img src="images/womendayflower.jpg" alt="Natural women day flower">
+
+            <h3>Natural women day flower</h3>
+
+            <p>Birr 3500</p>
+
+            <button onclick="addtocart('Natural women day flower',3500)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 16 -->
+        <div class="product-card">
+
+            <img src="images/ribbonbirthdayflower.jpg" alt="Ribbon flower for birthday">
+
+            <h3>Ribbon flower for birthday</h3>
+
+            <p>Birr 3800</p>
+
+            <button onclick="addtocart('Ribbon flower for birthday',3800)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 17 -->
+        <div class="product-card">
+
+            <img src="images/ribbonweddingflower.jpg" alt="Ribbon flower for wedding">
+
+            <h3>Ribbon flower for wedding</h3>
+
+            <p>Birr 5500</p>
+
+            <button onclick="addtocart('Ribbon flower for wedding',5500)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 18 -->
+        <div class="product-card">
+
+            <img src="images/ribbongraduationflower.jpg" alt="Ribbon flower for graduation ">
+
+            <h3>Ribbon flower for graduation</h3>
+
+            <p>Birr 5500</p>
+
+            <button onclick="addtocart('Ribbon flower for graduation',5500)">
+                Add To Cart
+            </button>
+
+        </div>
+         <!-- PRODUCT 19 -->
+        <div class="product-card">
+
+            <img src="images/ribbonvalentinesdayflower.jpg" alt="Ribbon flower for valentines day ">
+
+            <h3>Ribbon flower for valentines day</h3>
+
+            <p>Birr 5500</p>
+
+            <button onclick="addtocart('Ribbon flower for valentines day',5500)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 20 -->
+        <div class="product-card">
+
+            <img src="images/ribbonmothersdayflower.jpg" alt="Ribbon flower for mothers day ">
+
+            <h3>Ribbon flower for mothers day</h3>
+
+            <p>Birr 5200</p>
+
+            <button onclick="addtocart('Ribbon flower for mothers day',5200)">
+                Add To Cart
+            </button>
+
+        </div>
+        <!-- PRODUCT 21 -->
+        <div class="product-card">
+
+            <img src="images/ribbonwomendayflower.jpg" alt="Ribbon flower for womens day ">
+
+            <h3>Ribbon flower for womens day</h3>
+
+            <p>Birr 5400</p>
+
+            <button onclick="addtocart('Ribbon flower for womens day',5400)">
+                Add To Cart
+            </button>
+
+        </div>   
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section class="cart-section">
+        <h2>Shopping Cart 🛒</h2>
+        <ul id="cart-items"></ul>
+        <h3 id="total-price">Total: Birr 0</h3>
+        <button onclick="checkout()" style="background: #ff6b9d; color: white; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer;">Proceed to Checkout</button>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-box">
+            <div class="service">
+                <h3>🚚 Fast Delivery</h3>
+                <p>Same day flower delivery across Addis Ababa.</p>
+            </div>
+            <div class="service">
+                <h3>💒 Wedding Decorations</h3>
+                <p>Elegant flower decorations for weddings and engagements.</p>
+            </div>
+            <div class="service">
+                <h3>🎉 Event Decoration</h3>
+                <p>Flower arrangements for graduations, birthdays and special events.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Occasions -->
+<section class="occasion-home" id="occasions">
+
+    <h2>Special Occasions</h2>
+
+    <div class="occasion-list">
+
+        <button class="occasion-card" onclick="filterFlowers('birthday')">
+            🎂 Birthdays
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('wedding')">
+            💍 Weddings
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('graduation')">
+            🎓 Graduations
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('valentines')">
+            ❤️ Valentine's Day
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('mother')">
+            👩 Mother's Day
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('women')">
+            🌸 Women's Day
+        </button>
+
+        <button class="occasion-card" onclick="filterFlowers('all')">
+            🌷 Show All
+        </button>
+
+    </div>
+
+</section>
+    <!-- DELIVERY AREAS -->
+    <section class="delivery-section" id="delivery">
+        <h2>Delivery Areas</h2>
+        <p>We deliver flowers in:</p>
+        <p><strong>Bole | Megenagna | Piassa | CMC | Sarbet | Adama | Hawassa</strong></p>
+    </section>
+
+    <!-- CUSTOMER REVIEW -->
+    <section class="services" style="background: #f5f0e8;">
+        <h2>Customer Reviews ⭐</h2>
+        <div class="service-box">
+            <div class="service">
+                <p>"Beautiful flowers and excellent delivery service!"</p>
+            </div>
+            <div class="service">
+                <p>"Best florist in Addis. Highly recommend for weddings!"</p>
+            </div>
+            <div class="service">
+                <p>"Fresh flowers and very professional service."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2>Contact Us</h2>
+        <p>📍 Addis Ababa, Ethiopia</p>
+        <p>📞 +251 975435125</p>
+        <p>📧 mercygirmabekele789@gmail.com</p>
+        <h3>Follow Us</h3>
+        <p>📢 Telegram: <a href="https://t.me/tsegiflorist" target="_blank">Join Our Telegram</a></p>
+        <p>📸 Instagram: @tegi_florist</p>
+        <p>🎵 TikTok: @tegi_florist</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Tsegi Florist | Addis Ababa, Ethiopia</p>
+        <p>📍 Location: Bole, Addis Ababa, Ethiopia</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addtocart(product, price) {
+            cart.push({
+                name: product,
+                price: price
+            });
+            total += price;
+            displaycart();
+            showNotification(product + " added to cart! 🛒");
+        }
+
+        function displaycart() {
+            const cartItems = document.getElementById("cart-items");
+            cartItems.innerHTML = "";
+            cart.forEach(function(item, index) {
+                let li = document.createElement("li");
+                li.innerHTML = `
+                    <span>${item.name} - Birr ${item.price}</span>
+                    <button onclick="removeFromCart(${index})" style="background:#ff6b9d; border:none; border-radius:15px; padding:5px 10px; color:white; cursor:pointer;">Remove</button>
+                `;
+                cartItems.appendChild(li);
+            });
+            document.getElementById("total-price").innerHTML = "Total: Birr " + total;
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            displaycart();
+        }
+
+        function showmessage() {
+            alert("🌷 Welcome to Tsegi Florist! Explore our beautiful flower collection.");
+        }
+
+        function showNotification(message) {
+            alert(message);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add some flowers.");
+            } else {
+                alert("Thank you for your order! We will contact you shortly for delivery confirmation.\nTotal: Birr " + total);
+                cart = [];
+                total = 0;
+                displaycart();
+            }
+        }
+
+        function searchFlowers() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                let name = product.getAttribute('data-name').toLowerCase();
+                if (name.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+        }
+        function filterFlowers(category) {
+
+    let products = document.querySelectorAll('.product-card');
+
+    products.forEach(product => {
+
+        let name = product.getAttribute('data-name').toLowerCase();
+
+        if (category === "all") {
+            product.style.display = "block";
+        }
+
+        else if (name.includes(category)) {
+            product.style.display = "block";
+        }
+
+        else {
+            product.style.display = "none";
+        }
+
+    });
+
+}
+    </script>
+</body>
+</html>
